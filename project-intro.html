@@ -3,10 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="송위종의 작품 소개">
-  <title>작품소개 — SONG WIJONG</title>
+  <meta name="description" content="송위종의 옥외광고 작업">
+  <title>옥외광고 — SONG WIJONG</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="awards.css">
+  <style>
+    .outdoor-grid{max-width:1200px;margin:32px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .outdoor-card{grid-column:span 2;display:block;width:100%;aspect-ratio:4/3;padding:0;border:1px solid var(--line);background:#111;cursor:zoom-in;overflow:hidden}
+    .outdoor-card:nth-child(n+3){grid-column:span 1;aspect-ratio:3/4}
+    .outdoor-card img{display:block;width:100%;height:100%;object-fit:contain}
+    .outdoor-card:focus-visible{outline:2px solid var(--white);outline-offset:4px}
+    .outdoor-dialog{max-width:96vw;max-height:96vh;padding:40px 18px 18px;border:1px solid #ffffff40;background:#0b0b0b;color:#fff}
+    .outdoor-dialog::backdrop{background:rgba(0,0,0,.9)}
+    .outdoor-dialog img{display:block;max-width:calc(96vw - 36px);max-height:calc(96vh - 58px);object-fit:contain}
+    .outdoor-close{position:absolute;top:4px;right:8px;border:0;background:transparent;color:#fff;font-size:28px;cursor:pointer}
+    @media(max-width:700px){.outdoor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 20px}.outdoor-card:nth-child(n+3){grid-column:span 1}}
+  </style>
 </head>
 <body>
   <header class="top solid">
@@ -14,7 +26,7 @@
     <button class="menu-btn" aria-label="메뉴 열기">MENU</button>
     <nav>
       <a href="awards.html">AWARDS</a>
-      <a class="on" aria-current="page" href="project-intro.html">작품소개</a>
+      <a class="on" aria-current="page" href="project-intro.html">옥외광고</a>
       <a href="works.html">AI-커머스</a>
       <a href="participated.html">참여작</a><a href="ai-image.html">AI-Image</a>
       <i></i>
@@ -25,11 +37,40 @@
   </header>
   <main class="archive awards">
     <section class="archive-head awards-intro" aria-labelledby="intro-title">
-      <h1 id="intro-title">작품소개</h1>
-      <p>작품 소개를 준비 중입니다.</p>
+      <h1 id="intro-title">옥외광고</h1>
+      <p>옥외 전광판에 송출된 작품의 현장 사진입니다.</p>
+    </section>
+    <section class="outdoor-grid" aria-label="옥외광고 현장 사진">
+      <button class="outdoor-card" type="button" aria-label="옥외광고 현장 사진 1 크게 보기"><img src="images/outdoor-museum-sign.webp" alt="국립대한민국역사박물관 옥외 전광판의 자원봉사 광고" loading="eager"></button>
+      <button class="outdoor-card" type="button" aria-label="옥외광고 현장 사진 2 크게 보기"><img src="images/outdoor-museum-screen.webp" alt="국립대한민국역사박물관 전광판에 송출된 자원봉사 영상" loading="eager"></button>
+      <button class="outdoor-card" type="button" aria-label="옥외광고 현장 사진 3 크게 보기"><img src="images/outdoor-city-screen-01.webp" alt="도심 옥외 전광판에 송출된 자원봉사 캐릭터" loading="lazy"></button>
+      <button class="outdoor-card" type="button" aria-label="옥외광고 현장 사진 4 크게 보기"><img src="images/outdoor-city-screen-02.webp" alt="도심 옥외 전광판의 자원봉사 현장 장면" loading="lazy"></button>
+      <button class="outdoor-card" type="button" aria-label="옥외광고 현장 사진 5 크게 보기"><img src="images/outdoor-city-screen-03.webp" alt="도심 옥외 전광판의 자원봉사 단체 장면" loading="lazy"></button>
+      <button class="outdoor-card" type="button" aria-label="옥외광고 현장 사진 6 크게 보기"><img src="images/outdoor-jei-screen.webp" alt="건물 옥상 전광판에 송출된 자원봉사 영상" loading="lazy"></button>
     </section>
   </main>
+  <dialog class="outdoor-dialog" aria-label="옥외광고 사진 크게 보기">
+    <button class="outdoor-close" type="button" aria-label="사진 닫기">×</button>
+    <img src="" alt="">
+  </dialog>
   <div class="notice" role="status">SNS 주소를 연결할 예정입니다.</div>
   <script src="app.js"></script>
+  <script>
+    (() => {
+      const dialog = document.querySelector('.outdoor-dialog');
+      const large = dialog.querySelector('img');
+      let opener;
+      document.querySelectorAll('.outdoor-card').forEach(button => button.addEventListener('click', () => {
+        opener = button;
+        const photo = button.querySelector('img');
+        large.src = photo.src;
+        large.alt = photo.alt;
+        dialog.showModal();
+      }));
+      dialog.querySelector('.outdoor-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', () => { large.removeAttribute('src'); opener?.focus(); });
+    })();
+  </script>
 </body>
 </html>
