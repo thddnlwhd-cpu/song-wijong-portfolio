@@ -18,3 +18,4 @@
 .commerce-empty{margin:48px 20px;text-align:center;color:var(--grey);font-size:.875rem}
 .commerce-empty[hidden]{display:none}
 .commerce .commerce-filters + .commerce-grid{margin-top:24px}
+.commerce-grid[hidden],.commerce-item[hidden]{display:none}
