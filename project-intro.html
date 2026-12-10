@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="awards.css">
   <style>
+    .outdoor-videos{max-width:1200px;margin:32px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .outdoor-videos video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111;border:1px solid var(--line)}
     .outdoor-grid{max-width:1200px;margin:32px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
     .outdoor-card{grid-column:span 2;display:block;width:100%;aspect-ratio:4/3;padding:0;border:1px solid var(--line);background:#111;cursor:zoom-in;overflow:hidden}
     .outdoor-card:nth-child(n+3){grid-column:span 1;aspect-ratio:3/4}
@@ -17,7 +19,7 @@
     .outdoor-dialog::backdrop{background:rgba(0,0,0,.9)}
     .outdoor-dialog img{display:block;max-width:calc(96vw - 36px);max-height:calc(96vh - 58px);object-fit:contain}
     .outdoor-close{position:absolute;top:4px;right:8px;border:0;background:transparent;color:#fff;font-size:28px;cursor:pointer}
-    @media(max-width:700px){.outdoor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 20px}.outdoor-card:nth-child(n+3){grid-column:span 1}}
+    @media(max-width:700px){.outdoor-videos{grid-template-columns:1fr;padding:0 20px}.outdoor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 20px}.outdoor-card:nth-child(n+3){grid-column:span 1}}
   </style>
 </head>
 <body>
@@ -38,7 +40,11 @@
   <main class="archive awards">
     <section class="archive-head awards-intro" aria-labelledby="intro-title">
       <h1 id="intro-title">옥외광고</h1>
-      <p>옥외 전광판에 송출된 작품의 현장 사진입니다.</p>
+      <p>옥외 전광판에 송출된 작품의 현장 영상과 사진입니다.</p>
+    </section>
+    <section class="outdoor-videos" aria-label="옥외광고 현장 영상">
+      <video controls playsinline preload="metadata" poster="images/outdoor-museum-screen.webp" aria-label="옥외광고 현장 영상 1"><source src="videos/outdoor-video-01.mp4" type="video/mp4">이 브라우저에서는 영상을 재생할 수 없습니다.</video>
+      <video controls playsinline preload="metadata" poster="images/outdoor-city-screen-01.webp" aria-label="옥외광고 현장 영상 2"><source src="videos/outdoor-video-02.mp4" type="video/mp4">이 브라우저에서는 영상을 재생할 수 없습니다.</video>
     </section>
     <section class="outdoor-grid" aria-label="옥외광고 현장 사진">
       <button class="outdoor-card" type="button" aria-label="옥외광고 현장 사진 1 크게 보기"><img src="images/outdoor-museum-sign.webp" alt="국립대한민국역사박물관 옥외 전광판의 자원봉사 광고" loading="eager"></button>
