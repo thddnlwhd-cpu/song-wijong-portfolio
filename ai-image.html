@@ -9,12 +9,11 @@
   <link rel="stylesheet" href="awards.css">
   <style>
     .image-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1200px;margin:32px auto 0;padding:0 24px}
-    .image-card{display:block;width:100%;padding:0;border:0;background:#151515;cursor:zoom-in;overflow:hidden}
-    .image-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .3s ease}
+    .image-card{display:block;width:100%;aspect-ratio:16/9;padding:0;border:1px solid var(--line);background:#111;cursor:zoom-in;overflow:hidden}
+    .image-card img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .3s ease}
     .image-card:hover img{transform:scale(1.045)}
     .image-card:focus-visible{outline:2px solid currentColor;outline-offset:4px}
     .snow-grid{margin-top:48px}
-    .snow-grid .image-card img{object-fit:contain}
     .hana-grid{margin-top:48px}
     .image-grid + .image-grid{margin-top:48px}
     .image-caption{max-width:1200px;margin:16px auto 0;padding:0 24px;color:var(--grey);font-size:.78rem;letter-spacing:.04em}
