@@ -23,3 +23,25 @@ document.querySelectorAll('.commerce-play').forEach(button => {
     video.play().catch(() => { /* Native controls allow retrying playback. */ });
   });
 });
+
+const commerceFilters = document.querySelectorAll('.commerce-filter');
+const commerceItems = document.querySelectorAll('.commerce-grid .commerce-item');
+const commerceGrid = document.querySelector('.commerce-grid');
+const commerceEmpty = document.querySelector('.commerce-empty');
+commerceFilters.forEach(filter => filter.addEventListener('click', () => {
+  const category = filter.dataset.category;
+  commerceFilters.forEach(button => {
+    const selected = button === filter;
+    button.classList.toggle('on', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  let visible = 0;
+  commerceItems.forEach(item => {
+    const matches = category === 'all' || (item.dataset.category || '').split(/\s+/).includes(category);
+    item.hidden = !matches;
+    if (matches) visible += 1;
+    else item.querySelector('video')?.pause();
+  });
+  commerceGrid.hidden = visible === 0;
+  commerceEmpty.hidden = visible !== 0;
+}));
